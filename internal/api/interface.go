@@ -40,6 +40,7 @@ type Client interface {
 	ListServiceClickhouseSettings(ctx context.Context, serviceId string) (map[string]string, error)
 	UpdateServiceClickhouseSettings(ctx context.Context, serviceId string, settings map[string]any) (*ServiceClickhouseSettingsUpdateResult, error)
 	DeleteServiceClickhouseSetting(ctx context.Context, serviceId string, settingName string) error
+	GetServiceClickhouseSettingsSchema(ctx context.Context, serviceId string) ([]ServiceClickhouseSettingSchemaEntry, error)
 	GetJWTProvider(ctx context.Context, serviceID, name string) (*JWTProvider, error)
 	CreateJWTProvider(ctx context.Context, serviceID string, provider JWTProvider) (*JWTProvider, error)
 	UpdateJWTProvider(ctx context.Context, serviceID, name string, update JWTProviderUpdate) (*JWTProvider, error)
@@ -136,4 +137,9 @@ type Client interface {
 	GetPostgresConfig(ctx context.Context, postgresId string) (*PostgresConfig, error)
 	ReplacePostgresConfig(ctx context.Context, postgresId string, body PostgresConfig) (*PostgresConfigUpdateResponse, error)
 	GetPostgresCaCertificates(ctx context.Context, postgresId string) ([]byte, error)
+	GetPostgresPrivateEndpoint(ctx context.Context, postgresId string) (*PostgresPrivateEndpoint, error)
+	CreatePostgresPrivateEndpoint(ctx context.Context, postgresId string) (*PostgresPrivateEndpoint, error)
+	UpdatePostgresPrivateEndpoint(ctx context.Context, postgresId string, body PostgresPrivateEndpointUpdate) (*PostgresPrivateEndpoint, error)
+	DeletePostgresPrivateEndpoint(ctx context.Context, postgresId string) error
+	WaitForPostgresPrivateEndpoint(ctx context.Context, postgresId string, done func(*PostgresPrivateEndpoint) bool, maxWaitSeconds int) error
 }
